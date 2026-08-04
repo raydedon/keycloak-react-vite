@@ -1,35 +1,15 @@
 import { useState } from 'react'
-import { useNavigate } from '@tanstack/react-router'
 import reactLogo from '@/assets/react.svg'
 import viteLogo from '@/assets/vite.svg'
 import heroImg from '@/assets/hero.png'
-import { Button } from '@/components/ui/button'
-import { auth, useAuth } from '@/lib/auth'
 import '@/App.css'
 
 export function LandingPage() {
-  const navigate = useNavigate()
-  const { user } = useAuth()
   const [count, setCount] = useState(0)
-
-  function handleLogout() {
-    auth.logout()
-    navigate({ to: '/login' })
-  }
 
   return (
     <>
       <section id="center">
-        <div className="flex w-full justify-end px-6 pt-6">
-          <div className="flex items-center gap-3 text-sm text-muted-foreground">
-            <span>
-              Signed in as <strong className="text-foreground">{user}</strong>
-            </span>
-            <Button variant="outline" size="sm" onClick={handleLogout}>
-              Log out
-            </Button>
-          </div>
-        </div>
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />

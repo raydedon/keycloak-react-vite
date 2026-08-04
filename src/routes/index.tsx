@@ -1,14 +1,12 @@
-/* eslint-disable react-refresh/only-export-components */
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { LandingPage } from '@/pages/LandingPage'
+import { auth } from '@/lib/auth'
 
 export const Route = createFileRoute('/')({
-  component: RouteComponent,
+  beforeLoad: () => {
+    if (!auth.state.isAuthenticated) {
+      throw redirect({ to: '/login' })
+    }
+  },
+  component: LandingPage,
 })
-
-function RouteComponent() {
-  return (
-    <div className="p-2">
-      <h3>Welcome Home!</h3>
-    </div>
-  )
-}
