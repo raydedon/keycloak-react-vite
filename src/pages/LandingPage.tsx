@@ -42,13 +42,13 @@ export function LandingPage() {
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
+                <img className="logo" src={viteLogo} alt="" />{' '}
                 Explore Vite
               </a>
             </li>
             <li>
               <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
+                <img className="button-icon" src={reactLogo} alt="" />{' '}
                 Learn more
               </a>
             </li>
@@ -69,7 +69,7 @@ export function LandingPage() {
                   aria-hidden="true"
                 >
                   <use href="/icons.svg#github-icon"></use>
-                </svg>
+                </svg>{' '}
                 GitHub
               </a>
             </li>
@@ -81,7 +81,7 @@ export function LandingPage() {
                   aria-hidden="true"
                 >
                   <use href="/icons.svg#discord-icon"></use>
-                </svg>
+                </svg>{' '}
                 Discord
               </a>
             </li>
@@ -93,7 +93,7 @@ export function LandingPage() {
                   aria-hidden="true"
                 >
                   <use href="/icons.svg#x-icon"></use>
-                </svg>
+                </svg>{' '}
                 X.com
               </a>
             </li>
@@ -105,7 +105,7 @@ export function LandingPage() {
                   aria-hidden="true"
                 >
                   <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
+                </svg>{' '}
                 Bluesky
               </a>
             </li>

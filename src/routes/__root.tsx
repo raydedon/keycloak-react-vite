@@ -1,17 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createRootRoute, Link, Outlet, useNavigate } from '@tanstack/react-router'
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import { Button } from '@/components/ui/button'
 import { auth, useAuth } from '@/lib/auth'
 
 const RootLayout = () => {
-  const navigate = useNavigate()
   const { isAuthenticated, user } = useAuth()
-
-  function handleLogout() {
-    auth.logout()
-    navigate({ to: '/login' })
-  }
 
   return (
     <>
@@ -31,14 +25,14 @@ const RootLayout = () => {
               <span>
                 Signed in as <strong className="text-foreground">{user}</strong>
               </span>
-              <Button variant="outline" size="sm" onClick={handleLogout}>
+              <Button variant="outline" size="sm" onClick={() => auth.logout()}>
                 Log out
               </Button>
             </>
           ) : (
-            <Link to="/login" className="[&.active]:font-bold">
+            <Button variant="outline" size="sm" onClick={() => auth.login()}>
               Login
-            </Link>
+            </Button>
           )}
         </div>
       </div>
